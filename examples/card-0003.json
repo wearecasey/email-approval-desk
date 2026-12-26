@@ -1,0 +1,18 @@
+{
+  "id": "card-0003",
+  "status": "pending",
+  "created_at": "2026-12-21T14:09:00Z",
+  "drafted_by": "drafter",
+  "thread_id": null,
+  "in_reply_to": null,
+  "incoming": null,
+  "outgoing": {
+    "to": [
+      "riley@example.com"
+    ],
+    "subject": "Following up on the spring display",
+    "body": "Hi Riley,\n\nFollowing up on our note about the spring window display. Let me know which titles you want featured first and I will set aside the front table.\n\nBest,\nSam"
+  },
+  "approval": null,
+  "send_result": null
+}

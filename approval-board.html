@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Approval Desk - Sample Preview</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --ink: #141413;
+    --muted: #6b6861;
+    --rule: #dedbd4;
+    --rule-strong: #141413;
+    --accent: #141413;
+    --ok: #1f5c3a;
+    --warn: #8a2c17;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 32px 96px;
+  }
+  header {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--rule-strong);
+    margin-bottom: 12px;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(32px, 4.4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  .lead {
+    max-width: 64ch;
+    color: var(--muted);
+    margin: 0;
+    font-size: 15px;
+  }
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .summary strong {
+    color: var(--ink);
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .summary .reset-btn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .summary .reset-btn:hover { color: var(--ink); }
+  .item {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .item-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px 24px;
+    margin-bottom: 24px;
+  }
+  .item-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .item-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .status-text {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+  .status-approved { color: var(--ok); }
+  .status-duplicate { color: var(--warn); }
+  .status-skipped { color: var(--muted); }
+  .status-pending { color: var(--ink); }
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+  }
+  @media (max-width: 780px) {
+    .wrap { padding: 36px 20px 72px; }
+    .columns { grid-template-columns: 1fr; gap: 28px; }
+  }
+  .col-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 14px;
+  }
+  .headers {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .headers div { margin-bottom: 2px; }
+  .headers span { color: var(--ink); }
+  .body {
+    white-space: pre-wrap;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0;
+  }
+  .empty-note {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 14px;
+  }
+  .actions {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+  .btn {
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+    padding: 4px 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .btn:hover:not(:disabled) { opacity: 0.65; }
+  .btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-bottom-color: var(--rule);
+  }
+  .btn-secondary {
+    border-bottom-color: var(--muted);
+    color: var(--muted);
+  }
+  .note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: auto;
+    word-break: break-all;
+  }
+  .note.warn { color: var(--warn); }
+  .note.ok { color: var(--ok); }
+  footer {
+    margin-top: 48px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Email Approval Desk | Static Sample Preview</div>
+    <h1>Full incoming, full draft, one human decision.</h1>
+    <p class="lead">
+      Sample preview using synthetic Example Books messages on example domains.
+      Nothing here connects to a mailbox or sends email. Decisions stay in this browser's local storage, and send approvals require a fingerprint.
+    </p>
+  </header>
+
+  <div class="summary" id="summary"></div>
+  <main id="list"></main>
+
+  <footer>
+    Sample data only | Run <code>python3 sent_items_check.py selftest</code> for command-line verification.
+  </footer>
+</div>
+
+<script>
+const SAMPLE_CARDS = [
+  {
+    "id": "card-0001",
+    "status": "pending",
+    "created_at": "2026-12-21T14:02:00Z",
+    "drafted_by": "drafter",
+    "thread_id": "thread-1001",
+    "in_reply_to": "<msg-5501@example.com>",
+    "incoming": {
+      "from": "Alex Doe <alex@example.com>",
+      "to": [
+        "events@example.org"
+      ],
+      "subject": "Spring reading night",
+      "received_at": "2026-12-21T13:40:00Z",
+      "body": "Hi Sam,\n\nThanks for hosting our book club last month. We'd love to hold a small author reading at Example Books in early spring.\n\nA few details:\n- About 35 guests, seated\n- One evening, ideally a Thursday in March\n- A short Q&A and signing table afterward\n\nCould you let us know whether the week of March 8 is open on your calendar?\n\nBest,\nAlex\n\nAlex Doe\nEvents Coordinator, Example Press"
+    },
+    "outgoing": {
+      "to": [
+        "alex@example.com"
+      ],
+      "subject": "Re: Spring reading night",
+      "body": "Hi Alex,\n\nGlad the book club evening went well. We would be happy to host the reading.\n\nThursday, March 11 is currently open on our calendar, and 35 seated guests fits comfortably in the back room with space for a signing table.\n\nWould you like to jump on a quick call Thursday or Friday afternoon to lock in the timing?\n\nBest,\nSam"
+    },
+    "approval": null,
+    "send_result": null
+  },
+  {
+    "id": "card-0002",
+    "status": "pending",
+    "created_at": "2026-12-21T14:05:00Z",
+    "drafted_by": "drafter",
+    "thread_id": "thread-1002",
+    "in_reply_to": "<msg-5510@example.net>",
+    "incoming": {
+      "from": "Jordan Lee <jordan@example.net>",
+      "to": [
+        "orders@example.org"
+      ],
+      "cc": [
+        "fulfillment@example.net"
+      ],
+      "subject": "Order 2041 delivery window",
+      "received_at": "2026-12-21T11:15:00Z",
+      "body": "Hello,\n\nJust checking whether order 2041 arrived at the shop. Our driver logged drop-off on Friday and I wanted to confirm the boxes reached you intact.\n\nThanks,\nJordan"
+    },
+    "outgoing": {
+      "to": [
+        "jordan@example.net"
+      ],
+      "cc": [
+        "fulfillment@example.net"
+      ],
+      "subject": "Re: Order 2041 delivery window",
+      "body": "Hi Jordan,\n\nYes, all four cartons for order 2041 arrived Friday afternoon in good shape. Everything is shelved and checked in.\n\nThanks for following up,\nSam"
+    },
+    "approval": null,
+    "send_result": null
+  },
+  {
+    "id": "card-0003",
+    "status": "pending",
+    "created_at": "2026-12-21T14:09:00Z",
+    "drafted_by": "drafter",
+    "thread_id": null,
+    "in_reply_to": null,
+    "incoming": null,
+    "outgoing": {
+      "to": [
+        "riley@example.com"
+      ],
+      "subject": "Following up on the spring display",
+      "body": "Hi Riley,\n\nFollowing up on our note about the spring window display. Let me know which titles you want featured first and I will set aside the front table.\n\nBest,\nSam"
+    },
+    "approval": null,
+    "send_result": null
+  }
+];
+
+const SAMPLE_SENT = [
+  {
+    "to": [
+      "jordan@example.net"
+    ],
+    "cc": [
+      "fulfillment@example.net"
+    ],
+    "subject": "Order 2041 delivery window",
+    "thread_id": "thread-1002",
+    "in_reply_to": "<msg-5510@example.net>",
+    "sent_at": "2026-12-21T16:30:00Z",
+    "message_id": "<sent-7781@example.org>"
+  },
+  {
+    "to": [
+      "morgan@example.com"
+    ],
+    "subject": "Re: Shop hours",
+    "thread_id": "thread-0990",
+    "in_reply_to": "<msg-5401@example.com>",
+    "sent_at": "2026-12-19T18:02:00Z",
+    "message_id": "<sent-7702@example.org>"
+  }
+];
+
+const STORAGE_KEY = "email-approval-desk-preview-v2";
+const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+const PREFIX_RE = /^(?:\s*(?:re|fwd|fw)\s*(?:\[\d+\])?\s*:\s*|\s*\[\d+\]\s*:\s*)+/i;
+const TAG_RE = /^(?:\s*\[[^\]]+\]\s*)+/;
+
+function extractEmails(list) {
+  const out = new Set();
+  for (const item of (list || [])) {
+    const matches = String(item).match(EMAIL_RE) || [];
+    for (const m of matches) out.add(m.toLowerCase());
+  }
+  return out;
+}
+
+function normalizeSubject(subject) {
+  let s = String(subject || "").trim();
+  while (true) {
+    const prev = s;
+    s = s.replace(PREFIX_RE, "").trim().replace(TAG_RE, "").trim();
+    if (s === prev) break;
+  }
+  return s.replace(/\s+/g, " ").toLowerCase();
+}
+
+function parseIso(ts) {
+  if (!ts || typeof ts !== "string") return null;
+  const ms = Date.parse(ts);
+  return Number.isNaN(ms) ? null : ms;
+}
+
+// Keep key order identical to sent_items_check.py canonical_outgoing() so both produce the same SHA-256.
+function canonical(card) {
+  const out = card.outgoing;
+  const payload = {
+    bcc: Array.from(extractEmails(out.bcc)).sort(),
+    body: out.body,
+    cc: Array.from(extractEmails(out.cc)).sort(),
+    created_at: card.created_at,
+    in_reply_to: card.in_reply_to || "",
+    subject: out.subject,
+    thread_id: card.thread_id || "",
+    to: Array.from(extractEmails(out.to)).sort()
+  };
+  return JSON.stringify(payload);
+}
+
+async function sha256Hex(text) {
+  if (!window.crypto || !window.crypto.subtle) {
+    return null;
+  }
+  const bytes = new TextEncoder().encode(text);
+  const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function alreadySent(card, sentList) {
+  const draftRecips = new Set([
+    ...extractEmails(card.outgoing.to),
+    ...extractEmails(card.outgoing.cc),
+    ...extractEmails(card.outgoing.bcc)
+  ]);
+  const draftThread = (card.thread_id || "").trim();
+  const draftReplyTo = (card.in_reply_to || "").trim();
+  const draftSubj = normalizeSubject(card.outgoing.subject);
+  const cardCreated = parseIso(card.created_at);
+
+  for (const entry of sentList) {
+    const sentRecips = new Set([
+      ...extractEmails(entry.to),
+      ...extractEmails(entry.cc),
+      ...extractEmails(entry.bcc)
+    ]);
+    let shared = false;
+    for (const r of draftRecips) { if (sentRecips.has(r)) { shared = true; break; } }
+    if (!shared) continue;
+
+    const sentThread = (entry.thread_id || "").trim();
+    const sentReplyTo = (entry.in_reply_to || "").trim();
+    const sentSubj = normalizeSubject(entry.subject);
+    const sentAt = parseIso(entry.sent_at);
+
+    const sameThread = Boolean(draftThread && sentThread && draftThread === sentThread);
+    const sameSubj = Boolean(draftSubj && sentSubj && draftSubj === sentSubj);
+    if (!sameThread && !sameSubj) continue;
+
+    const sameIncoming = Boolean(draftReplyTo && sentReplyTo && draftReplyTo === sentReplyTo);
+    const sentAfterDraft = Boolean(sentAt !== null && cardCreated !== null && sentAt >= cardCreated);
+    if (sameIncoming || sentAfterDraft) return entry;
+  }
+  return null;
+}
+
+function loadSaved() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+  catch { return {}; }
+}
+
+function saveAll(state) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch {}
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+async function render() {
+  const saved = loadSaved();
+  const listEl = document.getElementById("list");
+  listEl.innerHTML = "";
+
+  const counts = { pending: 0, approved: 0, duplicate: 0, skipped: 0 };
+
+  for (const card of SAMPLE_CARDS) {
+    const liveFp = await sha256Hex(canonical(card));
+    const dup = alreadySent(card, SAMPLE_SENT);
+
+    // Restore saved decision only when the stored fingerprint still matches the current draft.
+    let decision = card.approval ? card.approval.decision : "pending";
+    let fp = card.approval ? card.approval.approved_content_sha256 : null;
+    if (saved[card.id]) {
+      const s = saved[card.id];
+      if (s.decision === "skip") {
+        decision = "skip";
+        fp = null;
+      } else if (s.decision === "send" && liveFp && s.approved_content_sha256 === liveFp) {
+        decision = "send";
+        fp = s.approved_content_sha256;
+      } else {
+        delete saved[card.id];
+        saveAll(saved);
+      }
+    }
+
+    let statusLabel = "Pending";
+    let statusClass = "status-pending";
+    let noteText = liveFp ? "sha256 " + liveFp.slice(0, 16) + "..." : "Web Crypto unavailable - approval disabled";
+    let noteClass = liveFp ? "" : "warn";
+
+    if (dup) {
+      statusLabel = "Blocked duplicate";
+      statusClass = "status-duplicate";
+      noteText = "Already in Sent Items at " + dup.sent_at;
+      noteClass = "warn";
+      counts.duplicate++;
+    } else if (decision === "send" && fp && Boolean(liveFp) && fp === liveFp) {
+      statusLabel = "Approved";
+      statusClass = "status-approved";
+      noteText = "Approved | sha256 " + fp.slice(0, 16) + "...";
+      noteClass = "ok";
+      counts.approved++;
+    } else if (decision === "skip") {
+      statusLabel = "Skipped";
+      statusClass = "status-skipped";
+      noteText = "Skipped by human";
+      counts.skipped++;
+    } else {
+      counts.pending++;
+    }
+
+    const article = document.createElement("article");
+    article.className = "item";
+
+    const incomingHtml = card.incoming
+      ? `<div class="headers">
+           <div>From <span>${esc(card.incoming.from)}</span></div>
+           <div>To <span>${esc(card.incoming.to.join(", "))}</span></div>
+           ${card.incoming.cc ? `<div>Cc <span>${esc(card.incoming.cc.join(", "))}</span></div>` : ""}
+           <div>Subject <span>${esc(card.incoming.subject)}</span></div>
+           <div>Received <span>${esc(card.incoming.received_at)}</span></div>
+         </div>
+         <p class="body">${esc(card.incoming.body)}</p>`
+      : `<p class="empty-note">New outbound draft - no incoming message.</p>`;
+
+    const outgoingHtml = `<div class="headers">
+        <div>To <span>${esc(card.outgoing.to.join(", "))}</span></div>
+        ${card.outgoing.cc ? `<div>Cc <span>${esc(card.outgoing.cc.join(", "))}</span></div>` : ""}
+        ${card.outgoing.bcc ? `<div>Bcc <span>${esc(card.outgoing.bcc.join(", "))}</span></div>` : ""}
+        <div>Subject <span>${esc(card.outgoing.subject)}</span></div>
+      </div>
+      <p class="body">${esc(card.outgoing.body)}</p>`;
+
+    const canDecide = !dup && decision === "pending" && Boolean(liveFp);
+    article.innerHTML = `
+      <div class="item-head">
+        <h2 class="item-title">${esc(card.outgoing.subject)}</h2>
+        <div class="item-meta">
+          <span>${esc(card.id)}</span>
+          <span class="status-text ${statusClass}">${statusLabel}</span>
+        </div>
+      </div>
+      <div class="columns">
+        <section>
+          <h3 class="col-label">Incoming message</h3>
+          ${incomingHtml}
+        </section>
+        <section>
+          <h3 class="col-label">Proposed reply</h3>
+          ${outgoingHtml}
+        </section>
+      </div>
+      <div class="actions">
+        <button class="btn" data-act="send" data-id="${esc(card.id)}" ${canDecide ? "" : "disabled"}>Approve &amp; Send</button>
+        <button class="btn btn-secondary" data-act="skip" data-id="${esc(card.id)}" ${(!dup && decision === "pending") ? "" : "disabled"}>Skip</button>
+        <span class="note ${noteClass}">${esc(noteText)}</span>
+      </div>
+    `;
+    listEl.appendChild(article);
+  }
+
+  document.getElementById("summary").innerHTML = `
+    <span><strong>${counts.pending}</strong> pending</span>
+    <span><strong>${counts.approved}</strong> approved</span>
+    <span><strong>${counts.duplicate}</strong> duplicate</span>
+    <span><strong>${counts.skipped}</strong> skipped</span>
+    <button class="reset-btn" id="resetBtn">Reset preview</button>
+  `;
+
+  document.getElementById("resetBtn").onclick = () => {
+    localStorage.removeItem(STORAGE_KEY);
+    render();
+  };
+
+  for (const btn of listEl.querySelectorAll("button[data-act]")) {
+    btn.onclick = async () => {
+      const id = btn.getAttribute("data-id");
+      const act = btn.getAttribute("data-act");
+      const card = SAMPLE_CARDS.find(c => c.id === id);
+      if (!card) return;
+      const s = loadSaved();
+      if (act === "send") {
+        const fp = await sha256Hex(canonical(card));
+        if (!fp) {
+          alert("Cannot record approval: browser Web Crypto SHA-256 is unavailable.");
+          return;
+        }
+        s[id] = { decision: "send", decided_by: "owner", decided_at: new Date().toISOString(), approved_content_sha256: fp };
+      } else {
+        s[id] = { decision: "skip", decided_by: "owner", decided_at: new Date().toISOString(), approved_content_sha256: null };
+      }
+      saveAll(s);
+      render();
+    };
+  }
+}
+
+render();
+</script>
+</body>
+</html>

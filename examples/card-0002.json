@@ -1,0 +1,32 @@
+{
+  "id": "card-0002",
+  "status": "pending",
+  "created_at": "2026-12-21T14:05:00Z",
+  "drafted_by": "drafter",
+  "thread_id": "thread-1002",
+  "in_reply_to": "<msg-5510@example.net>",
+  "incoming": {
+    "from": "Jordan Lee <jordan@example.net>",
+    "to": [
+      "orders@example.org"
+    ],
+    "cc": [
+      "fulfillment@example.net"
+    ],
+    "subject": "Order 2041 delivery window",
+    "received_at": "2026-12-21T11:15:00Z",
+    "body": "Hello,\n\nJust checking whether order 2041 arrived at the shop. Our driver logged drop-off on Friday and I wanted to confirm the boxes reached you intact.\n\nThanks,\nJordan"
+  },
+  "outgoing": {
+    "to": [
+      "jordan@example.net"
+    ],
+    "cc": [
+      "fulfillment@example.net"
+    ],
+    "subject": "Re: Order 2041 delivery window",
+    "body": "Hi Jordan,\n\nYes, all four cartons for order 2041 arrived Friday afternoon in good shape. Everything is shelved and checked in.\n\nThanks for following up,\nSam"
+  },
+  "approval": null,
+  "send_result": null
+}

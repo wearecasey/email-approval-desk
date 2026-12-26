@@ -1,0 +1,78 @@
+[
+  {
+    "id": "card-0001",
+    "status": "pending",
+    "created_at": "2026-12-21T14:02:00Z",
+    "drafted_by": "drafter",
+    "thread_id": "thread-1001",
+    "in_reply_to": "<msg-5501@example.com>",
+    "incoming": {
+      "from": "Alex Doe <alex@example.com>",
+      "to": [
+        "events@example.org"
+      ],
+      "subject": "Spring reading night",
+      "received_at": "2026-12-21T13:40:00Z",
+      "body": "Hi Sam,\n\nThanks for hosting our book club last month. We'd love to hold a small author reading at Example Books in early spring.\n\nA few details:\n- About 35 guests, seated\n- One evening, ideally a Thursday in March\n- A short Q&A and signing table afterward\n\nCould you let us know whether the week of March 8 is open on your calendar?\n\nBest,\nAlex\n\nAlex Doe\nEvents Coordinator, Example Press"
+    },
+    "outgoing": {
+      "to": [
+        "alex@example.com"
+      ],
+      "subject": "Re: Spring reading night",
+      "body": "Hi Alex,\n\nGlad the book club evening went well. We would be happy to host the reading.\n\nThursday, March 11 is currently open on our calendar, and 35 seated guests fits comfortably in the back room with space for a signing table.\n\nWould you like to jump on a quick call Thursday or Friday afternoon to lock in the timing?\n\nBest,\nSam"
+    },
+    "approval": null,
+    "send_result": null
+  },
+  {
+    "id": "card-0002",
+    "status": "pending",
+    "created_at": "2026-12-21T14:05:00Z",
+    "drafted_by": "drafter",
+    "thread_id": "thread-1002",
+    "in_reply_to": "<msg-5510@example.net>",
+    "incoming": {
+      "from": "Jordan Lee <jordan@example.net>",
+      "to": [
+        "orders@example.org"
+      ],
+      "cc": [
+        "fulfillment@example.net"
+      ],
+      "subject": "Order 2041 delivery window",
+      "received_at": "2026-12-21T11:15:00Z",
+      "body": "Hello,\n\nJust checking whether order 2041 arrived at the shop. Our driver logged drop-off on Friday and I wanted to confirm the boxes reached you intact.\n\nThanks,\nJordan"
+    },
+    "outgoing": {
+      "to": [
+        "jordan@example.net"
+      ],
+      "cc": [
+        "fulfillment@example.net"
+      ],
+      "subject": "Re: Order 2041 delivery window",
+      "body": "Hi Jordan,\n\nYes, all four cartons for order 2041 arrived Friday afternoon in good shape. Everything is shelved and checked in.\n\nThanks for following up,\nSam"
+    },
+    "approval": null,
+    "send_result": null
+  },
+  {
+    "id": "card-0003",
+    "status": "pending",
+    "created_at": "2026-12-21T14:09:00Z",
+    "drafted_by": "drafter",
+    "thread_id": null,
+    "in_reply_to": null,
+    "incoming": null,
+    "outgoing": {
+      "to": [
+        "riley@example.com"
+      ],
+      "subject": "Following up on the spring display",
+      "body": "Hi Riley,\n\nFollowing up on our note about the spring window display. Let me know which titles you want featured first and I will set aside the front table.\n\nBest,\nSam"
+    },
+    "approval": null,
+    "send_result": null
+  }
+]

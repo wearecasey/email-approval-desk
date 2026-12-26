@@ -1,0 +1,25 @@
+[
+  {
+    "to": [
+      "jordan@example.net"
+    ],
+    "cc": [
+      "fulfillment@example.net"
+    ],
+    "subject": "Order 2041 delivery window",
+    "thread_id": "thread-1002",
+    "in_reply_to": "<msg-5510@example.net>",
+    "sent_at": "2026-12-21T16:30:00Z",
+    "message_id": "<sent-7781@example.org>"
+  },
+  {
+    "to": [
+      "morgan@example.com"
+    ],
+    "subject": "Re: Shop hours",
+    "thread_id": "thread-0990",
+    "in_reply_to": "<msg-5401@example.com>",
+    "sent_at": "2026-12-19T18:02:00Z",
+    "message_id": "<sent-7702@example.org>"
+  }
+]

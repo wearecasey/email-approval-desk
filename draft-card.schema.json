@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/wearecasey/email-approval-desk/draft-card.schema.json",
+  "title": "Email Approval Desk Draft Card",
+  "description": "One incoming message (if a reply) paired with one full outgoing draft and an optional approval record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "status",
+    "created_at",
+    "drafted_by",
+    "outgoing"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "approved", "skipped", "sent", "blocked_duplicate"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "drafted_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "thread_id": {
+      "type": ["string", "null"]
+    },
+    "in_reply_to": {
+      "type": ["string", "null"]
+    },
+    "incoming": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["from", "to", "subject", "received_at", "body"],
+      "properties": {
+        "from": { "type": "string", "minLength": 1 },
+        "to": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "cc": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "subject": { "type": "string" },
+        "received_at": { "type": "string", "format": "date-time" },
+        "body": { "type": "string" }
+      }
+    },
+    "outgoing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["to", "subject", "body"],
+      "properties": {
+        "to": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "cc": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "bcc": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "subject": { "type": "string" },
+        "body": { "type": "string", "minLength": 1 }
+      }
+    },
+    "approval": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["decision", "decided_by", "decided_at", "approved_content_sha256"],
+      "properties": {
+        "card_id": { "type": ["string", "null"] },
+        "decision": { "type": "string", "enum": ["pending", "send", "skip"] },
+        "decided_by": { "type": ["string", "null"] },
+        "decided_at": { "type": ["string", "null"], "format": "date-time" },
+        "approved_content_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "send_result": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "sent_at": { "type": "string", "format": "date-time" },
+        "message_id": { "type": "string" }
+      }
+    }
+  }
+}
