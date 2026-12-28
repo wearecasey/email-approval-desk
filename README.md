@@ -1,6 +1,12 @@
 # Email Approval Desk
 
-A small, free starter pattern for letting an AI assistant draft emails **without holding send permission**. A person reads the full incoming message and the full outgoing draft, then approves or skips it. One separate Authorized Sender sends only drafts backed by a valid human approval record, after checking a Sent Items snapshot to block a repeat send when an earlier send is already recorded.
+A small, free starter pattern for letting an AI assistant draft emails **without holding send permission**.
+
+This pattern came out of running CASEY, a commercial production company, on multiple Grok Bot desks: several desks draft email, but only one holds permission to send it, and a person approves every outgoing message in full.
+
+![Approval board sample preview with synthetic Example Books data](docs/approval-board-sample.png)
+
+A person reads the full incoming message and the full outgoing draft, then approves or skips it. One separate Authorized Sender sends only drafts backed by a valid human approval record, after checking a Sent Items snapshot to block a repeat send when an earlier send is already recorded.
 
 This is a free starter published by CASEY Creative Group, Ltd. It covers one mailbox and the three safety pieces below. The rest of CASEY's production setup stays private.
 
@@ -65,10 +71,19 @@ python3 sent_items_check.py fingerprint examples/card-0003.json
 
 | Exit code | Meaning | Authorized Sender action |
 | --- | --- | --- |
-| `0` | Valid human approval, fingerprint matches, not in Sent Items snapshot | Send once, confirm in Sent Items, mark `sent` |
+| `0` | Valid human approval, fingerprint matches, not in Sent Items snapshot | For a first attempt, send once, confirm in Sent Items and mark `sent`. For any uncertain earlier attempt, follow the reconciliation rules in the Authorized Sender instructions first. |
 | `2` | Matching send already in Sent Items snapshot | Do not send; mark `blocked_duplicate` |
-| `3` | Missing/invalid approval, self-approval, skipped, already sent, or edited after approval | Do not send |
+| `3` | Missing/invalid approval, self-approval, skipped, already sent, or fingerprint mismatch after approval | Do not send |
 | `1` | Malformed input or invalid CLI arguments | Do not send |
+
+### What happens in each case
+
+| Situation | What the checker does | Exit code |
+| --- | --- | --- |
+| Approval still pending | Refused. Do not send. | `3` |
+| A fingerprint-covered field changed after approval | Refused. The fingerprint no longer matches, so a fresh human decision is needed. | `3` |
+| Matching email already recorded in the Sent Items snapshot | Blocked as a duplicate. Do not send. | `2` |
+| Approved, unchanged draft with no matching send recorded | Cleared by the checker. If an earlier attempt is confirmed sent, stop. If still uncertain, do not send and tell the owner. If confirmed not sent, repeat the full approval and fresh-snapshot checks before retrying. See [`prompts/authorized-sender.md`](prompts/authorized-sender.md). | `0` |
 
 ## Using it with Grok Bot
 
